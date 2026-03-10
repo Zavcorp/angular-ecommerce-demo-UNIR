@@ -7,18 +7,48 @@ import { BadgeModule } from 'primeng/badge';
 import { TagModule } from 'primeng/tag';
 import { Search } from '../../shared/services/search';
 import { Product, ProductService } from '../../shared/services/product';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 
 @Component({
   selector: 'app-product-list',
-  imports: [ CommonModule, TableModule, CardModule, ButtonModule, BadgeModule, TagModule ],
+  imports: [ CommonModule, TableModule, CardModule, ButtonModule, BadgeModule, TagModule, ProgressSpinnerModule ],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
 })
 export class ProductList implements OnInit {
 
   products: Product[]= [];
+  filteredProducts = this.products;
+  //loading = true; // bandera para el spinner
 
+  constructor(private search: Search, private cd: ChangeDetectorRef, private productService: ProductService) {}
 
+  ngOnInit() {
+    this.productService.getProducts().subscribe(data => {
+      this.products = data;
+      this.filteredProducts = [...this.products];
+      //this.loading = false; //Ocultar spinner cuando los datos se han cargado
+    });
+
+    this.search.searchTerm$.subscribe(term => {
+      this.filterProducts(term);
+    });
+  }
+
+  filterProducts(term: string) {
+    const t = term.toLowerCase().trim();
+    if (t) {
+      this.filteredProducts = this.products.filter(p =>
+        p.name.toLowerCase().includes(t) ||
+        p.category.toLowerCase().includes(t) ||
+        p.description.toLowerCase().includes(t)
+      );
+    } else {
+      this.filteredProducts = [...this.products];
+    }
+  }
+
+  // Logica anterior para cargar la data desde un array sencillo
 // products = [
 //     { name: 'Apple iPhone 14 Pro 512GB Deep Purple Desbloqueado (Reacondicionado) Esim',
 //     category: 'Celulares', price: 9932,
@@ -84,12 +114,6 @@ export class ProductList implements OnInit {
 //     image: 'assets/Mochila.jpg', status:"bestseller" },
 
 // ];
-
-
-filteredProducts = this.products;
-
-  constructor(private search: Search, private cd: ChangeDetectorRef, private productService: ProductService) {}
-
   // ngOnInit() {
   //    this.search.searchTerm$.subscribe(term => {
   //     this.filterProducts(term);
@@ -97,23 +121,5 @@ filteredProducts = this.products;
   //   });
   // }
 
-  ngOnInit() {
-    this.productService.getProducts().subscribe(data => {
-      this.products = data;
-      this.filteredProducts = [...this.products];
-    });
-  }
 
-  filterProducts(term: string) {
-    const t = term.toLowerCase().trim();
-    if (t) {
-      this.filteredProducts = this.products.filter(p =>
-        p.name.toLowerCase().includes(t) ||
-        p.category.toLowerCase().includes(t) ||
-        p.description.toLowerCase().includes(t)
-      );
-    } else {
-      this.filteredProducts = [...this.products];
-    }
-  }
 }

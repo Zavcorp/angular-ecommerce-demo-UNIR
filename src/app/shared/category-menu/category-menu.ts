@@ -17,7 +17,7 @@ export class CategoryMenu {
    ngOnInit() {
     this.items = [
       { label: 'Todos', icon: 'pi pi-list', command: () => this.selectCategory('') },
-      { label: 'Electrónica', icon: 'pi pi-desktop', command: () => this.selectCategory('Electrónica') },
+      { label: 'Electrónica', icon: 'pi pi-desktop', command: () => this.selectCategory("Electrónica") },
       { label: 'Accesorios', icon: 'pi pi-headphones', command: () => this.selectCategory('Accesorios') },
       { label: 'Ofertas', icon: 'pi pi-tags', command: () => this.selectCategory('ofertas') },
       { label: 'Música', icon: 'pi pi-play', command: () => this.selectCategory('Musica') },
@@ -28,6 +28,7 @@ export class CategoryMenu {
   }
 
   selectCategory(category: string) {
-    this.search.setSearchTerm(category);
+    this.search.setSearchTerm(category.toLowerCase());
   }
+
 }
