@@ -1,0 +1,38 @@
+.product-image {
+  width: 100%;   /* ajusta según lo que necesites */
+  max-height: 200px;   /* mantiene proporción */
+  object-fit: contain; /* recorta si es necesario */
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.product-description {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #444;
+  margin-bottom: 0.5rem;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.product-price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2c3e50;
+  margin: 0.5rem 0;
+}
+
+.best-seller-badge {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .product-image {
+    max-height: 150px;
+  }
+}
+@media (min-width: 1024px) {
+  .product-image {
+    max-height: 250px;
+  }
+}

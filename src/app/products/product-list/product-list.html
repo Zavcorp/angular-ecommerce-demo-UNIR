@@ -1,0 +1,25 @@
+
+<h2>Catálogo de Productos</h2>
+
+<div class="grid">
+  <div class="col-12 md:col-6 lg:col-4" *ngFor="let product of filteredProducts">
+    <p-card header="{{ product.name }}" subheader="{{ product.category }}">
+      <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+
+      <p>{{ product.description }}</p>
+      <!-- Tag condicional -->
+      <p-tag *ngIf="product.status === 'bestseller'" severity="success" value="MÁS VENDIDO"></p-tag>
+      <p-tag *ngIf="product.status === 'new'" severity="info" value="NUEVO"></p-tag>
+      <p-tag *ngIf="product.status === 'offer'" severity="warn" value="OFERTA"></p-tag>
+      <p-tag *ngIf="product.status === 'outofstock'" severity="danger" value="AGOTADO"></p-tag>
+
+      <h3>{{ product.price | currency:'USD' }}</h3>
+
+      <button pButton type="button" label="Agregar al carrito" severity="info" icon="pi pi-cart-plus"></button>
+    </p-card>
+  </div>
+</div>
+
+
+
+
