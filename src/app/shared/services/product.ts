@@ -13,7 +13,7 @@ export interface Product {
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
-  private apiUrl = 'http://localhost:4000/api/products';
+  private apiUrl = 'https://backendtiendaonlineunir.onrender.com/api/products';
 
   constructor(private http: HttpClient) {}
 
