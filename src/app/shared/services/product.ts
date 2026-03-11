@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Product {
-  _id: string,
+  //_id: string,
   name: string;
   category: string;
   price: number;
