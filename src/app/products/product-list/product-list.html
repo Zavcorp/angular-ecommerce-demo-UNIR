@@ -6,7 +6,9 @@
     <p-card header="{{ product.name }}" subheader="{{ product.category }}">
       <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
 
-      <p>{{ product.description }}</p>
+      <a [routerLink]="['/products',  product._id]">{{ product.description }}</a>
+
+      <!-- <p>{{ product.description }}</p> -->
       <!-- Tag condicional -->
       <p-tag *ngIf="product.status === 'bestseller'" severity="success" value="MÁS VENDIDO"></p-tag>
       <p-tag *ngIf="product.status === 'new'" severity="info" value="NUEVO"></p-tag>
@@ -20,12 +22,12 @@
   </div>
 </div>
 
-<!-- <div *ngIf="loading" class="spinner-overlay">
+<div *ngIf="loading" class="spinner-overlay">
   <div class="spinner-content">
     <p-progressSpinner styleClass="custom-spinner"></p-progressSpinner>
-    <span class="loading-text">Loading...</span>
+    <span class="loading-text">Loading data from API render...</span>
   </div>
-</div> -->
+</div>
 
 
 
